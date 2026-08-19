@@ -9,4 +9,6 @@
   ];
 
   environment.defaultPackages = [];
+
+  system.stateVersion = "24.11";
 }

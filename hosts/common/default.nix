@@ -19,7 +19,7 @@
   # Networking
   networking.networkmanager.enable = true;
 
-  # Security & Elevation
+  # Security & elevation
   security.polkit.enable = true;
 
   # Bootloader setup
@@ -28,15 +28,11 @@
     efi.canTouchEfiVariables = true;
   };
 
-  # Modern RAM Swap optimization
   zramSwap = {
     enable = true;
     algorithm = "zstd";
     memoryPercent = 50;
   };
 
-  # Nix command & experimental features
   nix.settings.experimental-features = ["nix-command" "flakes"];
-
-  system.stateVersion = "24.11";
 }

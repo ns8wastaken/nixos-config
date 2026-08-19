@@ -8,6 +8,6 @@ set -gx VISUAL nvim
 
 abbr -a ls eza
 abbr -a la eza -a
-abbr -a ll eza -la --icons
+abbr -a ll eza -la --icons always
 
 starship init fish | source

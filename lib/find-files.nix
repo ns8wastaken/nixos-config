@@ -4,7 +4,7 @@
 #################
 # Auto-detect and return a link-ready attrset of files
 # It will link them in the same format in which they are created
-{lib, ...}: let
+lib: let
   inherit (builtins) toString;
   inherit (lib.attrsets) listToAttrs;
   inherit (lib.filesystem) listFilesRecursive;
