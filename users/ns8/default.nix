@@ -21,17 +21,11 @@
   };
 
   hjem = {pkgs, ...}: let
-    findFiles = import ../../lib/find-files.nix lib;
-    findNixifiedFiles = import ../../lib/find-nixified-files.nix lib pkgs;
+    findFilesSmart = import ../../lib/find-dotfiles-smart.nix lib pkgs;
   in {
     clobberFiles = true;
 
-    files =
-      (findFiles ./dotfiles)
-      // (findNixifiedFiles ./nixified-dotfiles);
-    # // {
-    #   ".gitconfig".source = gitConfig;
-    # };
+    files = findFilesSmart ./dotfiles;
 
     packages =
       (import ./pkgs pkgs)

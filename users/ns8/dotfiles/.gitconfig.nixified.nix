@@ -1,5 +1,8 @@
-{pkgs, ...}:
-(pkgs.formats.ini {}).generate "gitconfig" {
+{
+  pkgs,
+  confName,
+}:
+(pkgs.formats.ini {}).generate confName {
   user = {
     name = "ns8";
     email = "49iwastaken@gmail.com";
