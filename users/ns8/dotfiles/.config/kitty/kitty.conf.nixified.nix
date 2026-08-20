@@ -1,0 +1,101 @@
+{
+  pkgs,
+  confName,
+}: let
+  fishBin = "${pkgs.fish}/bin/fish";
+  ayuTheme = "${pkgs.kitty-themes}/share/kitty-themes/themes/ayu.conf";
+in
+  pkgs.writeText confName ''
+    include ${ayuTheme}
+
+    # fish autocomplete color
+    color8 #909090
+
+    # background #1a1a1a
+    background #0f0f0f
+
+    # Font configuration
+    # font_family   PxPlus IBM VGA 9x16
+    # font_family   CQ Mono
+    # font_family   Annotation Mono
+    # font_family   AdwaitaMono Nerd Font
+    # font_family   APL386 Unicode Mono
+    # font_family   Iosevka NF
+    # font_family   0xProto
+    # font_family   Monofur
+    # font_family   Rec Mono Casual
+    font_size     10
+
+    # modify_font cell_width 110%
+    modify_font cell_height 120%
+
+    # ======= Nerd Font Symbols =======
+    # Pomicons
+    symbol_map U+E000-U+E00D Symbols Nerd Font
+    # Powerline
+    symbol_map U+E0A0-U+E0A2,U+E0B0-U+E0B3 Symbols Nerd Font
+    # Powerline Extra
+    symbol_map U+E0A3-U+E0A3,U+E0B4-U+E0C8,U+E0CC-U+E0D2,U+E0D4-U+E0D4 Symbols Nerd Font
+    # Symbols original
+    symbol_map U+E5FA-U+E62B Symbols Nerd Font
+    # Devicons
+    symbol_map U+E700-U+E7C5 Symbols Nerd Font
+    # Font awesome
+    symbol_map U+F000-U+F2E0 Symbols Nerd Font
+    # Font awesome extension
+    symbol_map U+E200-U+E2A9 Symbols Nerd Font
+    # Octicons
+    symbol_map U+F400-U+F4A8,U+2665-U+2665,U+26A1-U+26A1,U+F27C-U+F27C Symbols Nerd Font
+    # Font Linux
+    symbol_map U+F300-U+F313 Symbols Nerd Font
+    # Font Power Symbols
+    symbol_map U+23FB-U+23FE,U+2B58-U+2B58 Symbols Nerd Font
+    # Material Design Icons
+    symbol_map U+F500-U+FD46 Symbols Nerd Font
+    # Weather Icons
+    symbol_map U+E300-U+E3EB Symbols Nerd Font
+    # Misc Code Point Fixes
+    symbol_map U+21B5,U+25B8,U+2605,U+2630,U+2632,U+2714,U+E0A3,U+E615,U+E62B Symbols Nerd Font
+    # ======= Noto Color Emojis =======
+    # Emojis
+    symbol_map U+1F000-U+1FAFF,U+2600-U+26FF,U+2700-U+27BF,U+2B00-U+2BFF,U+FE0E-U+FE0F Noto Color Emoji
+    # ======= Noto Sans Mono CJK * =======
+    # Chinese
+    symbol_map U+4E00-U+9FFF,U+3400-U+4DBF,U+20000-U+2A6DF,U+2A700–U+2B73F,U+2B740–U+2B81F,U+2B820–U+2CEAF,U+2CEB0–U+2EBEF,U+30000–U+3134F,U+31350–U+323AF,U+F900-U+FAFF,U+2F800-U+2FA1F Noto Sans Mono CJK SC
+    # Japanese
+    symbol_map U+3040-U+309F,U+30A0-U+30FF,U+FF00-U+FFEF,U+4E00-U+9FAF Noto Sans Mono CJK JP
+    # Chinese + Japanese punctuation
+    symbol_map U+3000–U+303F Noto Sans Mono CJK SC
+    # =================================
+
+    # Window padding (in pixels)
+    window_padding_width 10
+
+    # Opacity
+    background_opacity 0.8
+
+    # Cursor settings
+    # cursor_shape block
+    cursor_shape beam
+    cursor_blink_interval 0
+    shell_integration no-cursor
+    cursor_trail 1
+    cursor_trail_start_threshold 2
+
+    # Scrollback settings
+    scrollback_lines 10000
+    scrollback_pager less
+
+    # Key mappings
+    map ctrl+shift+enter new_window
+    map ctrl+shift+t     new_tab
+    map ctrl+shift+w     close_tab
+    map ctrl+shift+right next_tab
+    map ctrl+shift+left  previous_tab
+
+    # Performance tweaks
+    enable_audio_bell yes
+    allow_remote_control yes
+
+    shell ${fishBin}
+  ''

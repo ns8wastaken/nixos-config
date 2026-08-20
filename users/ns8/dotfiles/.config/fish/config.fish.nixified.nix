@@ -8,13 +8,13 @@ pkgs.writeText confName ''
 
   set -g fish_greeting '''
 
-  set -gx EDITOR ${pkgs.neovim}/bin/nvim
-  set -gx VISUAL ${pkgs.neovim}/bin/nvim
+  set -gx EDITOR nvim
+  set -gx VISUAL nvim
 
-  abbr -a ls ${pkgs.eza}/bin/eza
-  abbr -a la ${pkgs.eza}/bin/eza -a
-  abbr -a ll ${pkgs.eza}/bin/eza -la --icons always
-  abbr -a lt ${pkgs.eza}/bin/eza -aT --git-ignore
+  abbr -a ls eza
+  abbr -a la eza -a
+  abbr -a ll eza -la --icons always
+  abbr -a lt eza -aT --git-ignore
 
   ${pkgs.starship}/bin/starship init fish | source
 ''

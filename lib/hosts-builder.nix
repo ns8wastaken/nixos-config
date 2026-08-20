@@ -41,6 +41,7 @@
           ++ users.systemModules
           ++ [
             inputs.chaotic.nixosModules.default
+            inputs.spicetify-nix.nixosModules.default
 
             inputs.hjem.nixosModules.default
             {hjem.users = users.hjemAttrSet;}

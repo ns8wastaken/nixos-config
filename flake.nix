@@ -11,19 +11,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # hjem-impure = {
-    #   url = "github:Rexcrazy804/hjem-impure";
-    # };
-
     # quickshell = {
     #   url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
     zen-browser = {
-      url = "github:youwen5/zen-browser-flake";
+      url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
   };
 
   outputs = {
