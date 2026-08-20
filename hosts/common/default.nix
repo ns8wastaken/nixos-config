@@ -8,11 +8,6 @@
     ./nh.nix
   ];
 
-  nixpkgs = {
-    overlays = import ../../overlays {inherit inputs lib;};
-    config.allowUnfree = true;
-  };
-
   time.timeZone = "UTC";
   i18n.defaultLocale = "en_US.UTF-8";
 

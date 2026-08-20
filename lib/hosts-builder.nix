@@ -4,6 +4,8 @@
 }: let
   usersBuilder = import ./users-builder.nix {inherit lib;};
 
+  overlays = import ../overlays {inherit lib inputs;};
+
   mkHosts = {
     hostsPath,
     usersPath,
@@ -36,7 +38,15 @@
         system = hostSystem;
         specialArgs = {inherit inputs;};
         modules =
-          (lib.optional hasCommon commonPath)
+          [
+            {
+              nixpkgs = {
+                inherit overlays;
+                config.allowUnfree = true;
+              };
+            }
+          ]
+          ++ (lib.optional hasCommon commonPath)
           ++ (lib.optional hasHardwareConfig hardwareConfigPath)
           ++ users.systemModules
           ++ [
