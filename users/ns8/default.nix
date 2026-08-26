@@ -16,8 +16,6 @@
 
       shell = pkgs.fish;
     };
-
-    programs.fish.enable = true;
   };
 
   hjem = {pkgs, ...}: let

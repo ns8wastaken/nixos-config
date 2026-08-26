@@ -3,6 +3,7 @@ local termShell   = "fish"
 local fileManager = "kitty yazi"
 local calculator  = "speedcrunch"
 local neovim      = "nvim"
+local manga       = "komikku"
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
@@ -36,6 +37,7 @@ mod_bind("C", exec(calculator))
 mod_bind("V", exec("copyq toggle"))
 mod_bind("H", global("quickshell:wallpaperPicker"))
 mod_bind("D", exec("wayscriber --active"))
+mod_bind("M", exec("komikku"))
 
 -- System
 mod_bind("SHIFT + F", hl.dsp.window.fullscreen())

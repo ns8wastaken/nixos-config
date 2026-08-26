@@ -24,10 +24,12 @@ in
     # font_family   0xProto
     # font_family   Monofur
     # font_family   Rec Mono Casual
-    font_size     10
+    font_size     12
 
     # modify_font cell_width 110%
     modify_font cell_height 120%
+
+    touch_scroll_multiplier 3.0
 
     # ======= Nerd Font Symbols =======
     # Pomicons

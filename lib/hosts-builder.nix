@@ -36,7 +36,7 @@
       system = hostSystem;
       config = lib.nixosSystem {
         system = hostSystem;
-        specialArgs = {inherit inputs;};
+        specialArgs = {inherit inputs hostName;};
         modules =
           [
             {

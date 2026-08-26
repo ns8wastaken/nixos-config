@@ -7,6 +7,9 @@
     name = "ns8";
     email = "49iwastaken@gmail.com";
   };
+  init = {
+    defaultBranch = "main";
+  };
   core = {
     pager = "${pkgs.delta}/bin/delta";
   };

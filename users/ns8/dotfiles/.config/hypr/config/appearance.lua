@@ -1,4 +1,19 @@
-local colors = require("colors")
+local theme_path = os.getenv("HOME") .. "/.cache/theme/hypr/colors.lua"
+
+-- Define a metatable that dynamically returns red for missing keys
+local fallback_mt = {
+    __index = function(_, key)
+        return "#ff0000ff"
+    end
+}
+
+local success, loaded_colors = pcall(dofile, theme_path)
+
+-- If loading failed or returned non-table, start with an empty table
+local colors = (success and type(loaded_colors) == "table") and loaded_colors or {}
+
+-- Attach metatable to catch missing color keys
+setmetatable(colors, fallback_mt)
 
 hl.config({
     general = {

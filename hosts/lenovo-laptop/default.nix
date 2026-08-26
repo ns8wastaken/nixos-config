@@ -6,7 +6,15 @@
     ../../modules/nixos/pipewire.nix
     ../../modules/nixos/steam.nix
     ../../modules/nixos/fonts.nix
+    ../../modules/nixos/vaultwarden.nix
   ];
+
+  # programs.direnv = {
+  #   enable = true;
+  #   nix-direnv.enable = true; # Enables fast caching so shell loads instantly
+  # };
+
+  programs.fish.enable = true;
 
   programs.spicetify = {
     enable = true;
@@ -15,7 +23,6 @@
       adblock
       hidePodcasts
       shuffle # shuffle+ (special characters are sanitized out of extension names)
-      simpleBeautifulLyrics
     ];
     enabledCustomApps = with pkgs.spicetify.apps; [
       newReleases

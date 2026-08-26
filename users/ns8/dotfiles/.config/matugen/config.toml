@@ -1,0 +1,15 @@
+[config]
+caching = false
+version_check = false
+
+[templates.quickshell]
+input_path = './templates/quickshell.json'
+output_path = '~/.cache/theme/quickshell/colors.json'
+
+[templates.hyprland]
+input_path = './templates/hyprland.lua'
+output_path = '~/.cache/theme/hyprland/colors.lua'
+
+[templates.kitty]
+input_path = './templates/kitty.conf'
+output_path = '~/.cache/theme/kitty/colors.conf'

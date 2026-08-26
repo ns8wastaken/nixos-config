@@ -2,5 +2,5 @@ pkgs:
 with pkgs; [
   gh
   git
-  neovim
+  my-nvim-config
 ]

@@ -14,7 +14,7 @@ pkgs.writeText confName ''
   abbr -a ls eza
   abbr -a la eza -a
   abbr -a ll eza -la --icons always
-  abbr -a lt eza -aT --git-ignore
+  abbr -a lt eza -aTF --git-ignore --group-directories-first
 
   ${pkgs.starship}/bin/starship init fish | source
 ''

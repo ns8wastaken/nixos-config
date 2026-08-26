@@ -13,7 +13,7 @@ hl.config({
 
         touchpad = {
             natural_scroll = true,
-            scroll_factor = 0.5,
+            scroll_factor = 0.75,
         },
 
         accel_profile = "adaptive",
