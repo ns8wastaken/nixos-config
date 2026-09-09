@@ -7,12 +7,16 @@
     ../../modules/nixos/steam.nix
     ../../modules/nixos/fonts.nix
     ../../modules/nixos/vaultwarden.nix
+    ../../modules/nixos/bluetooth.nix
+    ../../modules/nixos/miracast.nix
   ];
 
-  # programs.direnv = {
-  #   enable = true;
-  #   nix-direnv.enable = true; # Enables fast caching so shell loads instantly
-  # };
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
+  services.gnome.gnome-keyring.enable = true;
 
   programs.fish.enable = true;
 
@@ -36,6 +40,12 @@
     # theme = pkgs.spicetify.themes.hazy;
     theme = pkgs.spicetify.themes.text;
   };
+
+  services.udev.extraRules = ''
+    # ATK Ghost Extreme mouse usb access
+    SUBSYSTEM=="usb", ATTR{idVendor}=="373b", MODE="0666", TAG+="uaccess"
+    SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", MODE="0666", TAG+="uaccess"
+  '';
 
   environment.defaultPackages = [];
 

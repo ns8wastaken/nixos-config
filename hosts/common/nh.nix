@@ -1,4 +1,4 @@
-{config, ...}: {
+{...}: {
   programs.nh = {
     enable = true;
     flake = "/home/ns8/nixos-config/";

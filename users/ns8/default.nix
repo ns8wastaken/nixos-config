@@ -9,6 +9,8 @@
 
       extraGroups = [
         "wheel"
+        "input"
+        "ydotool"
         "video"
         "audio"
         "networkmanager"

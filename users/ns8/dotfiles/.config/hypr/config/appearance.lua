@@ -62,4 +62,8 @@ hl.config({
             -- vibrancy = 0.169,
         },
     },
+
+    xwayland = {
+        force_zero_scaling = true,
+    },
 })

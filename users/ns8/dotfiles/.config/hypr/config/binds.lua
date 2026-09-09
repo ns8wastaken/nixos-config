@@ -3,7 +3,6 @@ local termShell   = "fish"
 local fileManager = "kitty yazi"
 local calculator  = "speedcrunch"
 local neovim      = "nvim"
-local manga       = "komikku"
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 

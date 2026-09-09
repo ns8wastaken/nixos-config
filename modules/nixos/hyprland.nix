@@ -1,5 +1,13 @@
 {pkgs, ...}: {
-  programs.hyprland.enable = true;
+  programs.uwsm.enable = true;
+
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+    withUWSM = true;
+  };
+
+  programs.ydotool.enable = true;
 
   # Wayland Runtime Environment & System Utilities
   environment = {
@@ -14,5 +22,13 @@
       NIXOS_OZONE_WL = "1";
       ELECTRON_OZONE_PLATFORM_HINT = "wayland";
     };
+  };
+
+  xdg.portal = {
+    enable = true;
+    extraPortals = [
+      pkgs.xdg-desktop-portal-hyprland
+      pkgs.xdg-desktop-portal-gtk
+    ];
   };
 }

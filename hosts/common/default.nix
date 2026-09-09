@@ -1,9 +1,4 @@
-{
-  pkgs,
-  inputs,
-  lib,
-  ...
-}: {
+{...}: {
   imports = [
     ./nh.nix
   ];

@@ -2,5 +2,7 @@ pkgs:
 with pkgs; [
   zen-browser
   equibop
-  komikku
+  sioyek
+  proton-vpn
+  wechat-uos
 ]

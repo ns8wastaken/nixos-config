@@ -50,6 +50,8 @@
     # Auto-generated host machines
     nixosConfigurations = hostBuild.nixosConfigurations;
 
+    nix.registry.nixpkgs.flake = nixpkgs;
+
     # Automatically creates a formatter package for every architecture present in hosts/
     formatter = nixpkgs.lib.genAttrs hostBuild.systems (
       system:

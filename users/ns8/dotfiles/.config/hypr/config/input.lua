@@ -12,6 +12,7 @@ hl.config({
         follow_mouse = 1,
 
         touchpad = {
+            disable_while_typing = false,
             natural_scroll = true,
             scroll_factor = 0.75,
         },
@@ -24,3 +25,10 @@ hl.config({
         -- scroll_button_lock = 0
     }
 })
+
+-- idk wtf this mouse is doing but this makes it always work
+hl.device({ name = "compx-atk-ghost-extreme", sensitivity = -1.0 })
+hl.device({ name = "compx-atk-ghost-extreme-1", sensitivity = -1.0 })
+hl.device({ name = "compx-atk-ghost-extreme-mouse", sensitivity = -1.0 })
+
+hl.device({ name = "logitech-mx-master-3s-for-mac", sensitivity = -0.5 })
