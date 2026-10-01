@@ -18,7 +18,22 @@
   };
 
   # CPU Power Management
-  powerManagement.cpuFreqGovernor = "performance";
+  powerManagement.cpuFreqGovernor = "powersave";
+
+  # Enable TLP for advanced power management
+  services.tlp = {
+    enable = true;
+    settings = {
+      CPU_SCALING_GOVERNOR_ON_AC = "performance";
+      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+
+      CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+      CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
+
+      # Limit max CPU frequency on battery to save more power
+      # CPU_MAX_PERF_ON_BAT = 70;
+    };
+  };
 
   # BPF / sched-ext Scheduler Framework
   services.scx = {

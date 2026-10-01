@@ -32,3 +32,5 @@ hl.device({ name = "compx-atk-ghost-extreme-1", sensitivity = -1.0 })
 hl.device({ name = "compx-atk-ghost-extreme-mouse", sensitivity = -1.0 })
 
 hl.device({ name = "logitech-mx-master-3s-for-mac", sensitivity = -0.5 })
+
+hl.device({ name = "inphicmouse", sensitivity = -1.0 })

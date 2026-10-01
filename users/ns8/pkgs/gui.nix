@@ -5,4 +5,5 @@ with pkgs; [
   sioyek
   proton-vpn
   wechat-uos
+  telegram-desktop
 ]

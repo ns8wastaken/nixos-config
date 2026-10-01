@@ -1,7 +1,9 @@
 local commands = {
     -- "QS_DISABLE_HOT_RELOAD=1 quickshell -d",
-    "copyq",
+    "copyq --start-server",
     "awww-daemon",
+    "hypridle",
+    -- "ibus-daemon -drx"
 }
 
 hl.on("hyprland.start", function()
