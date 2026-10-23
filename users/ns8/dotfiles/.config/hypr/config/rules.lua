@@ -7,6 +7,13 @@ local window_rules = {
         float = true,
     },
     {
+        name = "imv",
+        match = {
+            class = "(imv)",
+        },
+        float = true,
+    },
+    {
         name = "suppress-maximize",
         match = {
             class = ".*",
@@ -32,14 +39,7 @@ local window_rules = {
             initial_title = "^(.*)Properties$",
         },
         float = true,
-    },
-    {
-        name = "cmake-gui",
-        match = {
-            class = "(cmake-gui)",
-        },
-        float = true,
-    },
+    }
 }
 
 for _, rule in ipairs(window_rules) do

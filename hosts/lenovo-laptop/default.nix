@@ -11,22 +11,6 @@
     ../../modules/nixos/miracast.nix
   ];
 
-  i18n = {
-    supportedLocales = [
-      "en_US.UTF-8/UTF-8"
-      "zh_CN.UTF-8/UTF-8"
-    ];
-
-    inputMethod = {
-      enable = true;
-      type = "ibus";
-      ibus = {
-        waylandFrontend = true;
-        engines = [pkgs.ibus-engines.libpinyin];
-      };
-    };
-  };
-
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;

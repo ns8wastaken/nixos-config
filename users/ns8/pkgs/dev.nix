@@ -4,4 +4,5 @@ with pkgs; [
   git
   my-nvim-config
   surge-cli
+  alejandra
 ]

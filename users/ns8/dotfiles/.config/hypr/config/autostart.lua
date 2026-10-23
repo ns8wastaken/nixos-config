@@ -3,7 +3,7 @@ local commands = {
     "copyq --start-server",
     "awww-daemon",
     "hypridle",
-    -- "ibus-daemon -drx"
+    "fcitx5 -d",
 }
 
 hl.on("hyprland.start", function()
