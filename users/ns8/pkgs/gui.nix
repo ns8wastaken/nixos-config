@@ -5,6 +5,6 @@ with pkgs; [
   imv
   sioyek
   proton-vpn
-  wechat-uos
   telegram-desktop
+  github-copilot-desktop
 ]

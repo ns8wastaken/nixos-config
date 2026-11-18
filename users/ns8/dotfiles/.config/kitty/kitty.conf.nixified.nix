@@ -82,7 +82,8 @@ in
     cursor_blink_interval 0
     shell_integration no-cursor
     cursor_trail 1
-    cursor_trail_start_threshold 2
+    custom_shaders cursor-trail-motion-blur
+    # cursor_trail_start_threshold 2
 
     # Scrollback settings
     scrollback_lines 10000

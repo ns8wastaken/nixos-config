@@ -1,7 +1,7 @@
-local terminal    = "kitty"
+local terminal    = "kitty --single-instance"
 local termShell   = "fish"
-local fileManager = "kitty yazi"
-local calculator  = "speedcrunch"
+local fileManager = "kitty --single-instance yazi"
+-- local calculator  = "speedcrunch"
 local neovim      = "nvim"
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
@@ -32,10 +32,10 @@ nomod_bind("F8",      exec("~/bin/autoclicker.sh"))
 
 -- Software
 mod_bind("N", exec(termShell .. " -c '" .. terminal .. " " .. neovim .. "'"))
-mod_bind("C", exec(calculator))
-mod_bind("V", exec("copyq toggle"))
-mod_bind("H", global("quickshell:wallpaperPicker"))
-mod_bind("D", exec("wayscriber --active"))
+-- mod_bind("C", exec(calculator))
+-- mod_bind("V", exec("copyq toggle"))
+-- mod_bind("H", global("quickshell:wallpaperPicker"))
+-- mod_bind("D", exec("wayscriber --active"))
 mod_bind("M", exec("komikku"))
 
 -- System

@@ -26,10 +26,13 @@ hl.config({
     }
 })
 
--- idk wtf this mouse is doing but this makes it always work
+-- idk wtf this mouse is doing but this makes it always work (i think)
+-- bluetooth
 hl.device({ name = "compx-atk-ghost-extreme", sensitivity = -1.0 })
 hl.device({ name = "compx-atk-ghost-extreme-1", sensitivity = -1.0 })
 hl.device({ name = "compx-atk-ghost-extreme-mouse", sensitivity = -1.0 })
+-- for the wireless receiver instead of bluetooth
+hl.device({ name = "om6239-2.4g-wireless-receiver-1", sensitivity = -1.0 })
 
 hl.device({ name = "logitech-mx-master-3s-for-mac", sensitivity = -0.5 })
 

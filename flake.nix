@@ -30,6 +30,11 @@
       url = "github:ns8wastaken/nvim-config";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    github-copilot-nix = {
+      url = "github:fumoctl/GithubCopilot-Nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {

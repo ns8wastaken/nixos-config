@@ -6,9 +6,9 @@
   rocketPort = 8222;
   tailscalePort = 41641;
 in {
-  networking.hosts = {
-    "${bindAddress}" = [hostDomain];
-  };
+  # networking.hosts = {
+  #   "${bindAddress}" = [hostDomain];
+  # };
 
   services.tailscale = {
     enable = true;
@@ -38,6 +38,11 @@ in {
   services.caddy = {
     enable = true;
     dataDir = "/var/lib/caddy";
+
+    globalConfig = ''
+      default_bind 127.0.0.1
+      auto_https disable_redirects
+    '';
 
     virtualHosts."${hostDomain}" = {
       extraConfig = ''

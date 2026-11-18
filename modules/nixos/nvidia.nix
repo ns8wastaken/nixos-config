@@ -1,8 +1,4 @@
-{
-  config,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   # Load Nvidia driver for Xorg and Wayland
   services.xserver.videoDrivers = ["nvidia"];
 
@@ -24,7 +20,7 @@
 
       # Fine-grained power management. Turns off GPU when not in use.
       # Experimental and only works on Turing or newer GPUs
-      powerManagement.finegrained = false;
+      powerManagement.finegrained = true;
 
       # Use the NVidia open source kernel module (not to be confused with nouveau)
       # Recommended (or necessary) for Turing or newer GPUs.
@@ -32,6 +28,17 @@
 
       # Enable the Nvidia settings menu (nvidia-settings)
       nvidiaSettings = true;
+
+      prime = {
+        # idk what this is ngl
+        intelBusId = "PCI:0:2:0";
+        nvidiaBusId = "PCI:2:0:0";
+
+        offload = {
+          enable = true;
+          enableOffloadCmd = true;
+        };
+      };
     };
   };
 

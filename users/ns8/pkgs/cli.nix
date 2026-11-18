@@ -5,4 +5,5 @@ with pkgs; [
   bat
   ripgrep
   p7zip
+  github-copilot-cli
 ]
