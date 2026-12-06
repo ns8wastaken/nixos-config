@@ -44,6 +44,16 @@
     theme = pkgs.spicetify.themes.text;
   };
 
+  programs.gpu-screen-recorder.enable = true;
+
+  services.flatpak = {
+    enable = true;
+
+    packages = [
+      "org.vinegarhq.Sober"
+    ];
+  };
+
   services.udev.extraRules = ''
     # ATK Ghost Extreme mouse usb access
     SUBSYSTEM=="usb", ATTR{idVendor}=="373b", MODE="0666", TAG+="uaccess"

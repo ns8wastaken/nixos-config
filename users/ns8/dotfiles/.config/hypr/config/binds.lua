@@ -34,7 +34,7 @@ nomod_bind("F8",      exec("~/bin/autoclicker.sh"))
 mod_bind("N", exec(termShell .. " -c '" .. terminal .. " " .. neovim .. "'"))
 -- mod_bind("C", exec(calculator))
 -- mod_bind("V", exec("copyq toggle"))
--- mod_bind("H", global("quickshell:wallpaperPicker"))
+mod_bind("W", global("wallpaper:wallpapers"))
 -- mod_bind("D", exec("wayscriber --active"))
 mod_bind("M", exec("komikku"))
 

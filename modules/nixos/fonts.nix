@@ -11,8 +11,8 @@
     fontconfig = {
       defaultFonts = {
         monospace = [
-          "FantasqueSansM Nerd Font Mono"
           "JetBrainsMono Nerd Font"
+          "FantasqueSansM Nerd Font Mono"
         ];
         sansSerif = ["Noto Sans"];
         serif = ["Noto Serif"];

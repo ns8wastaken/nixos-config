@@ -6,4 +6,6 @@ with pkgs; [
   ripgrep
   p7zip
   github-copilot-cli
+  claude-code
+  cook-cli
 ]

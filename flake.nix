@@ -35,11 +35,14 @@
       url = "github:fumoctl/GithubCopilot-Nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
   };
 
   outputs = {
     self,
     nixpkgs,
+    nix-flatpak,
     ...
   } @ inputs: let
     hostsBuilder = import ./lib/hosts-builder.nix {

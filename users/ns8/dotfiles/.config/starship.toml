@@ -1,28 +1,38 @@
-format = """[╭─](dimmed white) $directory : $cmd_duration\
-$line_break[╰─](dimmed white) $character\
-"""
+add_newline = true
+command_timeout = 200
+format = "$nix_shell[$directory$git_branch$git_status]($style)$character"
 
 [character]
-success_symbol = "[λ](orange)"
-error_symbol = "[λ](red)"
+error_symbol = "[✗](bold cyan)"
+success_symbol = "[❯](bold cyan)"
 
 [directory]
-home_symbol = " "
-read_only = " "
-truncation_length = 6
-truncation_symbol = " •••/"
-format = "[$path](blue)"
+truncation_length = 2
+truncation_symbol = "…/"
+repo_root_style = "bold cyan"
+repo_root_format = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
 
-[directory.substitutions]
-"Desktop" = " "
-"Documents" = " "
-"Downloads" = " "
-"Music" = "󰎈"
-"Pictures" = " "
-"Videos" = " "
-"GitHub" = "󰊤 "
+[git_branch]
+format = "[$branch]($style) "
+style = "italic cyan"
 
-[cmd_duration]
-min_time = 0
-show_milliseconds = true
-format = '[$duration](yellow)'
+[nix_shell]
+heuristic = true
+format = "[$symbol]($style) "
+symbol = "󱄅 "
+style = "bold cyan"
+
+[git_status]
+format     = '[$all_status]($style)'
+style      = "cyan"
+ahead      = "⇡${count} "
+diverged   = "⇕⇡${ahead_count}⇣${behind_count} "
+behind     = "⇣${count} "
+conflicted = " "
+up_to_date = " "
+untracked  = "? "
+modified   = " "
+stashed    = ""
+staged     = ""
+renamed    = ""
+deleted    = ""

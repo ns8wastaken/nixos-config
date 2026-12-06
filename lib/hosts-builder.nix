@@ -52,6 +52,7 @@
           ++ [
             inputs.chaotic.nixosModules.default
             inputs.spicetify-nix.nixosModules.default
+            inputs.nix-flatpak.nixosModules.nix-flatpak
 
             inputs.hjem.nixosModules.default
             {hjem.users = users.hjemAttrSet;}

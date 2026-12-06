@@ -6,6 +6,10 @@ pkgs.writeText confName ''
   if status is-interactive
   end
 
+  function bell_on_error --on-event fish_postexec
+    test $status -ne 0; and printf '\a'
+  end
+
   set -g fish_greeting '''
 
   set -gx EDITOR nvim

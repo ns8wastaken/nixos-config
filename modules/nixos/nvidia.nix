@@ -6,6 +6,10 @@
     graphics = {
       enable = true;
       enable32Bit = true; # Required for 32-bit Steam games
+
+      extraPackages = with pkgs; [
+        intel-media-driver
+      ];
     };
 
     nvidia = {

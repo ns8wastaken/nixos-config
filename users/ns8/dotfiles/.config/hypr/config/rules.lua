@@ -39,6 +39,14 @@ local window_rules = {
             initial_title = "^(.*)Properties$",
         },
         float = true,
+    },
+    {
+        name = "floating-telegram-viewer",
+        match = {
+            class         = "(org.telegram.desktop)",
+            initial_title = "(Media viewer)",
+        },
+        float = true,
     }
 }
 
