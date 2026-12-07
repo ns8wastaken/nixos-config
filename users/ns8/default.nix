@@ -27,11 +27,6 @@
 
     files = findFilesSmart ./dotfiles;
 
-    packages =
-      (import ./pkgs pkgs)
-      ++ [
-        # pkgs.quickshell
-        pkgs.bibata-cursors
-      ];
+    packages = import ./pkgs pkgs;
   };
 }
