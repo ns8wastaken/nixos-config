@@ -1,57 +1,12 @@
-{pkgs, ...}: {
+{...}: {
   imports = [
-    ../../modules/nixos/cachyos-performance.nix
-    ../../modules/nixos/hyprland.nix
-    ../../modules/nixos/nvidia.nix
-    ../../modules/nixos/pipewire.nix
-    ../../modules/nixos/steam.nix
-    ../../modules/nixos/fonts.nix
-    ../../modules/nixos/vaultwarden.nix
-    ../../modules/nixos/bluetooth.nix
-    ../../modules/nixos/miracast.nix
+    ../../modules/nixos
   ];
 
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
-
-  services.gnome.gnome-keyring.enable = true;
-
-  programs.fish = {
-    enable = true;
-    useBabelfish = true;
-  };
-
-  programs.spicetify = {
-    enable = true;
-
-    enabledExtensions = with pkgs.spicetify.extensions; [
-      adblock
-      hidePodcasts
-      shuffle # shuffle+ (special characters are sanitized out of extension names)
-    ];
-    enabledCustomApps = with pkgs.spicetify.apps; [
-      newReleases
-      ncsVisualizer
-    ];
-    enabledSnippets = with pkgs.spicetify.snippets; [
-      pointer
-    ];
-
-    # theme = pkgs.spicetify.themes.defaultDynamic;
-    # theme = pkgs.spicetify.themes.hazy;
-    theme = pkgs.spicetify.themes.text;
-  };
-
-  programs.gpu-screen-recorder.enable = true;
-
-  services.flatpak = {
-    enable = true;
-
-    packages = [
-      "org.vinegarhq.Sober"
-    ];
+  # Nvidia PRIME bus IDs for this machine (find with `lspci | grep -E 'VGA|3D'`)
+  hardware.nvidia.prime = {
+    intelBusId = "PCI:0:2:0";
+    nvidiaBusId = "PCI:2:0:0";
   };
 
   services.udev.extraRules = ''
@@ -59,8 +14,6 @@
     SUBSYSTEM=="usb", ATTR{idVendor}=="373b", MODE="0666", TAG+="uaccess"
     SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", MODE="0666", TAG+="uaccess"
   '';
-
-  environment.defaultPackages = [];
 
   system.stateVersion = "24.11";
 }

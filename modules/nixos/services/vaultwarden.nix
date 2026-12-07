@@ -1,21 +1,11 @@
-{hostName, ...}: let
+# Served over Tailscale (see ./tailscale.nix) via Caddy
+{config, ...}: let
   tailnetName = "beagle-rainbow.ts.net";
-  hostDomain = "${hostName}.${tailnetName}";
+  hostDomain = "${config.networking.hostName}.${tailnetName}";
 
   bindAddress = "127.0.0.1";
   rocketPort = 8222;
-  tailscalePort = 41641;
 in {
-  # networking.hosts = {
-  #   "${bindAddress}" = [hostDomain];
-  # };
-
-  services.tailscale = {
-    enable = true;
-    port = tailscalePort;
-    permitCertUid = "caddy";
-  };
-
   services.vaultwarden = {
     enable = true;
     dbBackend = "sqlite";
@@ -55,7 +45,6 @@ in {
 
   networking.firewall = {
     enable = true;
-    allowedUDPPorts = [tailscalePort];
     allowedTCPPorts = [443];
   };
 }

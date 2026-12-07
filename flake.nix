@@ -39,12 +39,7 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    nix-flatpak,
-    ...
-  } @ inputs: let
+  outputs = {nixpkgs, ...} @ inputs: let
     hostsBuilder = import ./lib/hosts-builder.nix {
       inherit (nixpkgs) lib;
       inherit inputs;
@@ -53,12 +48,18 @@
     hostBuild = hostsBuilder.mkHosts {
       hostsPath = ./hosts;
       usersPath = ./users;
+
+      # NixOS modules from flake inputs, applied to every host
+      sharedModules = [
+        inputs.chaotic.nixosModules.default
+        inputs.spicetify-nix.nixosModules.default
+        inputs.nix-flatpak.nixosModules.nix-flatpak
+        inputs.hjem.nixosModules.default
+      ];
     };
   in {
     # Auto-generated host machines
     nixosConfigurations = hostBuild.nixosConfigurations;
-
-    nix.registry.nixpkgs.flake = nixpkgs;
 
     # Automatically creates a formatter package for every architecture present in hosts/
     formatter = nixpkgs.lib.genAttrs hostBuild.systems (

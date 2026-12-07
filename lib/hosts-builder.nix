@@ -4,88 +4,54 @@
 }: let
   usersBuilder = import ./users-builder.nix {inherit lib;};
 
-  overlays = import ../overlays {inherit lib inputs;};
+  overlay = import ../overlays inputs;
 
   mkHosts = {
     hostsPath,
     usersPath,
-    defaultSystem ? "x86_64-linux",
+    sharedModules ? [],
   }: let
     users = usersBuilder.getUsers usersPath;
-    allDirs = usersBuilder.getDirNames hostsPath;
-    hostNames = builtins.filter (name: name != "common") allDirs;
+    hostNames = builtins.filter (name: name != "common") (usersBuilder.getDirNames hostsPath);
 
     commonPath = hostsPath + "/common";
     hasCommon = builtins.pathExists (commonPath + "/default.nix");
 
-    # Helper to build a single NixOS configuration
+    # The system architecture comes from nixpkgs.hostPlatform (set in hardware-configuration.nix)
     buildHost = hostName: let
       hostPath = hostsPath + "/${hostName}";
-
-      # Check if hardware-configuration.nix exists in this host's folder
       hardwareConfigPath = hostPath + "/hardware-configuration.nix";
-      hasHardwareConfig = builtins.pathExists hardwareConfigPath;
-
-      # Allow host default.nix to override system (e.g. { system = "aarch64-linux"; ... })
-      hostConfig = import hostPath;
-      hostSystem =
-        if builtins.isAttrs hostConfig && hostConfig ? system
-        then hostConfig.system
-        else defaultSystem;
-    in {
-      system = hostSystem;
-      config = lib.nixosSystem {
-        system = hostSystem;
-        specialArgs = {inherit inputs hostName;};
+    in
+      lib.nixosSystem {
+        specialArgs = {inherit inputs;};
         modules =
           [
             {
               nixpkgs = {
-                inherit overlays;
+                overlays = [overlay];
                 config.allowUnfree = true;
               };
             }
           ]
           ++ (lib.optional hasCommon commonPath)
-          ++ (lib.optional hasHardwareConfig hardwareConfigPath)
+          ++ (lib.optional (builtins.pathExists hardwareConfigPath) hardwareConfigPath)
           ++ users.systemModules
+          ++ sharedModules
           ++ [
-            inputs.chaotic.nixosModules.default
-            inputs.spicetify-nix.nixosModules.default
-            inputs.nix-flatpak.nixosModules.nix-flatpak
-
-            inputs.hjem.nixosModules.default
             {hjem.users = users.hjemAttrSet;}
-
             {networking.hostName = lib.mkDefault hostName;} # Auto-sets hostname from folder name
-
             hostPath
           ];
       };
-    };
 
-    # Build all host data pairs: [ { name = "laptop"; value = { system = "..."; config = ...; }; } ... ]
-    hostPairs =
-      map (hostName: {
-        name = hostName;
-        value = buildHost hostName;
-      })
-      hostNames;
+    nixosConfigurations = lib.genAttrs hostNames buildHost;
 
-    # Map of hostname -> nixosSystem config
-    nixosConfigurations = lib.listToAttrs (
-      map (pair: {
-        name = pair.name;
-        value = pair.value.config;
-      })
-      hostPairs
+    # Unique system architectures across all hosts
+    systems = lib.unique (
+      lib.mapAttrsToList (_: host: host.config.nixpkgs.hostPlatform.system) nixosConfigurations
     );
-
-    # Extract unique system architectures across all discovered hosts
-    discoveredSystems = lib.unique (map (pair: pair.value.system) hostPairs);
   in {
-    inherit nixosConfigurations;
-    systems = discoveredSystems;
+    inherit nixosConfigurations systems;
   };
 in {
   inherit mkHosts;

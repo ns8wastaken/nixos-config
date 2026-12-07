@@ -22,7 +22,7 @@ local global = function(cmd) return hl.dsp.global(cmd) end
 
 
 -- Logout menu
-mod_bind("R", global("quickshell:wlogout"))
+mod_bind("R", global("shellous:wlogout"))
 
 -- Utilities
 mod_bind("S",         exec("grimblast -n copy area"))
@@ -33,19 +33,19 @@ nomod_bind("F8",      exec("~/bin/autoclicker.sh"))
 -- Software
 mod_bind("N", exec(termShell .. " -c '" .. terminal .. " " .. neovim .. "'"))
 -- mod_bind("C", exec(calculator))
--- mod_bind("V", exec("copyq toggle"))
+mod_bind("V", global("clipboard:clipboard"))
 mod_bind("W", global("wallpaper:wallpapers"))
 -- mod_bind("D", exec("wayscriber --active"))
 mod_bind("M", exec("komikku"))
 
 -- System
-mod_bind("SHIFT + F", hl.dsp.window.fullscreen())
 mod_bind("F",         hl.dsp.window.float())
+mod_bind("SHIFT + F", hl.dsp.window.fullscreen())
 -- mod_bind("J",         "togglesplit")
-mod_bind("Q",         hl.dsp.window.close())
+mod_bind("BACKSPACE", hl.dsp.window.close())
 mod_bind("T",         exec(terminal))
 mod_bind("E",         exec(termShell .. " -c '" .. fileManager .. "'"))
-mod_bind("SPACE",     global("quickshell:launcher"))
+mod_bind("SPACE",     global("shellous:launcher"))
 
 -- Move focus with mainMod + arrow keys
 mod_bind("left",  hl.dsp.focus({ direction = "left" }))
@@ -76,8 +76,8 @@ mod_bind("mouse:273", hl.dsp.window.resize(), { mouse = true })
 -- Laptop multimedia keys for volume and LCD brightness
 nomod_bind("XF86AudioRaiseVolume",  exec("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 nomod_bind("XF86AudioLowerVolume",  exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-nomod_bind("XF86AudioMute",         exec("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-nomod_bind("XF86AudioMicMute",      exec("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
+nomod_bind("XF86AudioMute",         exec("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true })
+nomod_bind("XF86AudioMicMute",      exec("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true })
 nomod_bind("XF86MonBrightnessUp",   exec("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
 nomod_bind("XF86MonBrightnessDown", exec("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
 

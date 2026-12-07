@@ -8,6 +8,9 @@
   };
 
   programs.ydotool.enable = true;
+  programs.gpu-screen-recorder.enable = true;
+
+  services.gnome.gnome-keyring.enable = true;
 
   # Wayland Runtime Environment & System Utilities
   environment = {

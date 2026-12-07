@@ -33,11 +33,8 @@
       # Enable the Nvidia settings menu (nvidia-settings)
       nvidiaSettings = true;
 
+      # Bus IDs are set per host (hosts/<name>/default.nix)
       prime = {
-        # idk what this is ngl
-        intelBusId = "PCI:0:2:0";
-        nvidiaBusId = "PCI:2:0:0";
-
         offload = {
           enable = true;
           enableOffloadCmd = true;

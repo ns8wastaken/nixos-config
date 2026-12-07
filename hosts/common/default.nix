@@ -1,6 +1,6 @@
 {...}: {
   imports = [
-    ./nh.nix
+    ../../modules/nixos/core
   ];
 
   time.timeZone = "Europe/Rome";
@@ -23,6 +23,8 @@
     algorithm = "zstd";
     memoryPercent = 50;
   };
+
+  environment.defaultPackages = [];
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
 }

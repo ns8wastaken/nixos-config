@@ -1,9 +1,9 @@
-{pkgs, ...}: [
-  pkgs.awww
-  pkgs.hypridle
-  pkgs.grimblast
-  pkgs.wl-clipboard
-  # pkgs.playerctl
-  # pkgs.libnotify
-  pkgs.wf-recorder
+pkgs:
+with pkgs; [
+  awww
+  hypridle
+  grimblast
+  # playerctl
+  # libnotify
+  wf-recorder
 ]
