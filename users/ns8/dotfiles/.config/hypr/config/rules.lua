@@ -1,8 +1,9 @@
 local window_rules = {
     {
-        name = "copyq",
+        name = "zen-settings",
         match = {
-            class = "com.github.hluk.copyq",
+            initial_class = "(zen-beta)",
+            initial_title = "(Settings)",
         },
         float = true,
     },
@@ -33,21 +34,13 @@ local window_rules = {
         no_focus = true,
     },
     {
-        name = "nemo-properties",
-        match = {
-            class         = "(nemo)",
-            initial_title = "^(.*)Properties$",
-        },
-        float = true,
-    },
-    {
         name = "floating-telegram-viewer",
         match = {
             class         = "(org.telegram.desktop)",
             initial_title = "(Media viewer)",
         },
         float = true,
-    }
+    },
 }
 
 for _, rule in ipairs(window_rules) do
