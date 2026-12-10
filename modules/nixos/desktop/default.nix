@@ -7,6 +7,5 @@
     ./flatpak.nix
     ./spicetify.nix
     ./dark-mode.nix
-    # ./dms-shell.nix
   ];
 }

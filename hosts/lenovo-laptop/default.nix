@@ -1,4 +1,4 @@
-_: {
+{pkgs, ...}: {
   my = {
     hardware = {
       nvidia.enable = true;
@@ -27,6 +27,10 @@ _: {
     SUBSYSTEM=="usb", ATTR{idVendor}=="373b", MODE="0666", TAG+="uaccess"
     SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", MODE="0666", TAG+="uaccess"
   '';
+
+  # VIA keyboard configurator (package ships its own hidraw udev rules)
+  services.udev.packages = [pkgs.via];
+  environment.systemPackages = [pkgs.via];
 
   system.stateVersion = "24.11";
 }
