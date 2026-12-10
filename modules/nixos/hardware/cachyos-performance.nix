@@ -31,7 +31,9 @@
       CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
 
       # Limit max CPU frequency on battery to save more power
-      # CPU_MAX_PERF_ON_BAT = 70;
+      CPU_MAX_PERF_ON_BAT = 70;
+
+      STOP_CHARGE_THRESH_BAT0 = 1;
     };
   };
 
