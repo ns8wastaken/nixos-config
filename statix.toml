@@ -1,0 +1,3 @@
+# Writing `programs.a = ...; programs.b = ...;` is idiomatic NixOS, so don't nag about it.
+disabled = ["repeated_keys"]
+ignore = ["hosts/*/hardware-configuration.nix"]

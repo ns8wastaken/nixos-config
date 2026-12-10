@@ -59,12 +59,38 @@
     };
   in {
     # Auto-generated host machines
-    nixosConfigurations = hostBuild.nixosConfigurations;
+    inherit (hostBuild) nixosConfigurations;
 
     # Automatically creates a formatter package for every architecture present in hosts/
     formatter = nixpkgs.lib.genAttrs hostBuild.systems (
       system:
         nixpkgs.legacyPackages.${system}.alejandra
+    );
+
+    # `nix flake check`: lint + dead-code scan, and build every host
+    checks = nixpkgs.lib.genAttrs hostBuild.systems (
+      system: let
+        pkgs = nixpkgs.legacyPackages.${system};
+        lint = name: cmd:
+          pkgs.runCommand name {} ''
+            cd ${./.}
+            ${cmd}
+            touch $out
+          '';
+        hostsForSystem =
+          nixpkgs.lib.filterAttrs
+          (_: host: host.config.nixpkgs.hostPlatform.system == system)
+          hostBuild.nixosConfigurations;
+      in
+        {
+          statix = lint "statix" "${pkgs.statix}/bin/statix check .";
+          deadnix = lint "deadnix" "${pkgs.deadnix}/bin/deadnix --fail --exclude hosts/*/hardware-configuration.nix -- .";
+        }
+        // nixpkgs.lib.mapAttrs' (name: host: {
+          name = "host-${name}";
+          value = host.config.system.build.toplevel;
+        })
+        hostsForSystem
     );
   };
 }

@@ -1,4 +1,4 @@
-{...}: {
+_: {
   # Needed for audio consistency (gives higher cpu priority to audio threads)
   security.rtkit.enable = true;
 

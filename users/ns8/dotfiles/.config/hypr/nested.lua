@@ -1,4 +1,5 @@
 -- Minimal nested multi-monitor test config (Hyprland >= 0.55)
+-- Launch inside a running session with: Hyprland -c ~/.config/hypr/nested.lua
 
 ---------------- MONITORS ----------------
 -- The nested session starts with one output (WL-1); the start hook adds WL-2.

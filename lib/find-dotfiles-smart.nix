@@ -2,10 +2,14 @@ lib: pkgs: let
   inherit (builtins) baseNameOf toString pathExists unsafeDiscardStringContext;
   inherit (lib.attrsets) listToAttrs;
   inherit (lib.filesystem) listFilesRecursive;
-  inherit (lib.lists) map;
+  inherit (lib.lists) map filter elem;
   inherit (lib.strings) hasSuffix removePrefix removeSuffix;
 
   nixifiedSuffix = ".nixified.nix";
+
+  # Repo/editor metadata that lives next to dotfiles but must not be deployed to $HOME
+  ignoredNames = [".gitignore" ".luarc.json"];
+  isDeployable = filepath: !(elem (baseNameOf (toString filepath)) ignoredNames);
 
   findFiles = directory: let
     directoryPrefix = (toString directory) + "/";
@@ -37,7 +41,7 @@ lib: pkgs: let
           inherit name;
           value.source = source;
         })
-        (listFilesRecursive directory))
+        (filter isDeployable (listFilesRecursive directory)))
     else {};
 in
   findFiles

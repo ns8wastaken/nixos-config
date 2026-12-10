@@ -1,5 +1,5 @@
 # Expose packages from flake inputs under pkgs.*
-inputs: final: prev: let
+inputs: final: _prev: let
   system = final.stdenv.hostPlatform.system;
 in {
   zen-browser = inputs.zen-browser.packages.${system}.default;

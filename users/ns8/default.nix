@@ -1,6 +1,6 @@
 {
   username,
-  lib,
+  myLib,
   ...
 }: {
   system = {pkgs, ...}: {
@@ -20,12 +20,10 @@
     };
   };
 
-  hjem = {pkgs, ...}: let
-    findFilesSmart = import ../../lib/find-dotfiles-smart.nix lib pkgs;
-  in {
+  hjem = {pkgs, ...}: {
     clobberFiles = true;
 
-    files = findFilesSmart ./dotfiles;
+    files = myLib.findDotfiles pkgs ./dotfiles;
 
     packages = import ./pkgs pkgs;
   };

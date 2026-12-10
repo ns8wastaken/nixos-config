@@ -5,6 +5,9 @@ with pkgs; [
   bat
   ripgrep
   p7zip
+  fastfetch
+  starship
+  matugen
   github-copilot-cli
   claude-code
   cook-cli

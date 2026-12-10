@@ -1,6 +1,6 @@
 {...}: {
   imports = [
-    ../../modules/nixos/core
+    ../../modules/nixos
   ];
 
   time.timeZone = "Europe/Rome";

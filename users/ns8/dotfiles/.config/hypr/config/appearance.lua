@@ -1,4 +1,4 @@
-local theme_path = os.getenv("HOME") .. "/.cache/theme/hypr/colors.lua"
+local theme_path = os.getenv("HOME") .. "/.cache/matugen/hyprland/colors.lua"
 
 -- Define a metatable that dynamically returns red for missing keys
 local fallback_mt = {

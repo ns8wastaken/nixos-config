@@ -7,7 +7,11 @@
 #   adwaita-dark style -> Qt5/Qt6 apps
 #   Flatpak theme      -> sandboxed GTK3 apps
 # Per-user files (~/.config/gtk-3.0/settings.ini, `gsettings set ...`) override these.
-{pkgs, lib, ...}: let
+{
+  pkgs,
+  lib,
+  ...
+}: let
   gtkTheme = "adw-gtk3-dark";
   iconTheme = "Papirus-Dark";
   cursor = {

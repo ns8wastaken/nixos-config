@@ -1,53 +1,50 @@
-{pkgs, ...}: {
-  # Load Nvidia driver for Xorg and Wayland
-  services.xserver.videoDrivers = ["nvidia"];
+# NVIDIA dGPU with PRIME offload. Bus IDs are set per host (hosts/<name>/default.nix).
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
+  cfg = config.my.hardware.nvidia;
+in {
+  options.my.hardware.nvidia.enable = lib.mkEnableOption "NVIDIA GPU with PRIME offload";
 
-  hardware = {
-    graphics = {
-      enable = true;
-      enable32Bit = true; # Required for 32-bit Steam games
+  config = lib.mkIf cfg.enable {
+    # Load Nvidia driver for Xorg and Wayland
+    services.xserver.videoDrivers = ["nvidia"];
 
-      extraPackages = with pkgs; [
-        intel-media-driver
-      ];
-    };
+    hardware = {
+      graphics = {
+        enable = true;
+        enable32Bit = true; # Required for 32-bit Steam games
+      };
 
-    nvidia = {
-      package = pkgs.nvidia_cachyos-lto;
+      nvidia = {
+        package = pkgs.nvidia_cachyos-lto;
 
-      # Modesetting is required for Wayland compositors
-      modesetting.enable = true;
+        # Modesetting is required for Wayland compositors
+        modesetting.enable = true;
 
-      # Nvidia power management. Experimental, and can cause sleep/suspend issues.
-      # Enable if you experience problems waking up from sleep.
-      powerManagement.enable = false;
+        # Nvidia power management. Experimental, and can cause sleep/suspend issues.
+        # Enable if you experience problems waking up from sleep.
+        powerManagement.enable = false;
 
-      # Fine-grained power management. Turns off GPU when not in use.
-      # Experimental and only works on Turing or newer GPUs
-      powerManagement.finegrained = true;
+        # Fine-grained power management. Turns off GPU when not in use.
+        # Experimental and only works on Turing or newer GPUs
+        powerManagement.finegrained = true;
 
-      # Use the NVidia open source kernel module (not to be confused with nouveau)
-      # Recommended (or necessary) for Turing or newer GPUs.
-      open = true;
+        # Use the NVidia open source kernel module (not to be confused with nouveau)
+        # Recommended (or necessary) for Turing or newer GPUs.
+        open = true;
 
-      # Enable the Nvidia settings menu (nvidia-settings)
-      nvidiaSettings = true;
+        # Enable the Nvidia settings menu (nvidia-settings)
+        nvidiaSettings = true;
 
-      # Bus IDs are set per host (hosts/<name>/default.nix)
-      prime = {
-        offload = {
+        prime.offload = {
           enable = true;
           enableOffloadCmd = true;
         };
       };
     };
   };
-
-  # Useful environment variables for Wayland + Nvidia
-  # environment.sessionVariables = {
-  #   LIBVA_DRIVER_NAME = "nvidia";
-  #   XDG_SESSION_TYPE = "wayland";
-  #   GBM_BACKEND = "nvidia-drm";
-  #   __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-  # };
 }
